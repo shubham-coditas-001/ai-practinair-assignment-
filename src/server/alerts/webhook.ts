@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { zodFields } from "@/lib/action";
+import { zodFields } from "@/lib/zod-fields";
 import { runApi } from "@/lib/api";
 import { systemCtx, type Ctx } from "@/lib/ctx";
 import { DomainError, ValidationError } from "@/lib/errors";
