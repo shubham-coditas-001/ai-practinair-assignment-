@@ -137,3 +137,10 @@ Modules: MOD-09
 - With no Comms Lead and no IC, overdue reminders go to Admins (not covered by the spec).
 - The composer offers forward status changes only; resolving and moving back stay in the header.
 - Verified: integration tests. Not yet: browser tests, unsafe-link test TC-9.N-1.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-13
+- Added incident summary, update and postmortem drafts with redaction, rate limit and review gate.
+- Verified with mocked responses only: no API key here. Streaming and the evaluation set are not built.
