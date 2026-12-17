@@ -245,3 +245,10 @@ Modules: MOD-11
 - Added automatic drafts, nine sections, review, comments, frozen publish, reminders and Markdown export.
 - Publishing works only from In review. Reviewers are not notified. No PDF export (P2).
 - Verified: integration tests.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-12
+- Added per-incident times and the dashboard with filters, trends and compliance.
+- Verified: tests. The dashboard query took 571 ms with 10k incidents (query only, not page load).
