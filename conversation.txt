@@ -154,3 +154,10 @@ Modules: MOD-01
 - Someone with a role on an open incident cannot be made a Viewer until it is reassigned.
 - Changing a password does not end that user's other sessions (up to 12 h). OAuth (FR-1.5, P2) not built.
 - Verified: 15 service tests. Browser tests not written yet.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-15
+- Added the audit log page with filters; entries are written with each admin change through recordAudit.
+- Verified: 6 tests.
