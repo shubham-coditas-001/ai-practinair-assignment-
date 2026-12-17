@@ -1,0 +1,42 @@
+# Local demo stack. Secrets come from .env; see .env.example.
+x-app: &app
+  build: .
+  image: incidenthub:local
+  env_file: .env
+  environment: &env
+    DATABASE_URL: postgresql://postgres:postgres@postgres:5432/incidenthub
+    DATABASE_DIRECT_URL: postgresql://postgres:postgres@postgres:5432/incidenthub
+    EMAIL_PROVIDER: smtp
+    SMTP_HOST: mailpit
+    SMTP_PORT: "1025"
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel:4318
+
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: incidenthub }
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d incidenthub"], interval: 3s, retries: 20 }
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  otel:
+    image: grafana/otel-lgtm
+    ports: ["127.0.0.1:3001:3000", "127.0.0.1:4318:4318"]
+  migrate:
+    <<: *app
+    environment: { <<: *env, ALLOW_DEMO_SEED: "true" }
+    command: sh -c "node_modules/.bin/prisma migrate deploy && node_modules/.bin/tsx prisma/seed.ts"
+    depends_on: { postgres: { condition: service_healthy } }
+  web:
+    <<: *app
+    ports: ["3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    <<: *app
+    command: node_modules/.bin/tsx src/worker/index.ts
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+volumes:
+  pgdata:

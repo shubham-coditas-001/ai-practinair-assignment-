@@ -9,9 +9,10 @@ export type JobMap = {
   "page.sweep": object;
   "update.reminder": object;
   "postmortem.reminder": object;
+  "uptime.check": object;
 };
 export type QueueName = keyof JobMap;
-export const QUEUES: QueueName[] = ["notification.deliver", "page.escalate", "page.sweep", "update.reminder", "postmortem.reminder"];
+export const QUEUES: QueueName[] = ["notification.deliver", "page.escalate", "page.sweep", "update.reminder", "postmortem.reminder", "uptime.check"];
 export type JobData<Q extends QueueName> = JobMap[Q] & { traceparent?: string };
 
 const g = globalThis as unknown as { boss?: Promise<PgBoss> };

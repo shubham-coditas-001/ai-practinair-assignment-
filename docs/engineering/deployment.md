@@ -31,6 +31,7 @@ One Docker image, two commands: `web` (`node server.js`) and `worker` (`node wor
 | `RESEND_API_KEY` | for resend | Mail API |
 | `AI_ENABLED` | no | `true` turns on MOD-13; default `false` |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | if AI on | Server only, never `NEXT_PUBLIC_` |
+| `UPTIME_ALLOWED_HOSTS` | no | Comma-separated internal hosts the uptime checker may call |
 | `SIMULATOR_ENABLED` | no | Default `false`; keep off in production |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | recommended | Telemetry destination |
 | `LOG_LEVEL` | no | Default `info` |

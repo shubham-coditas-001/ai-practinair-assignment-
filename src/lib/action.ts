@@ -1,19 +1,14 @@
 import { unstable_rethrow } from "next/navigation";
-import { z } from "zod";
+import type { z } from "zod";
 import { requireUser } from "@/server/auth/session";
 import { userCtx, type UserCtx } from "./ctx";
 import { DomainError } from "./errors";
 import { logger } from "./logger";
+import { zodFields } from "./zod-fields";
 
 export type ActionResult<T = undefined> =
   | { ok: true; data: T }
   | { ok: false; code: string; message: string; fields?: Record<string, string> };
-
-export function zodFields(error: z.ZodError): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const i of error.issues) out[i.path.join(".") || "_"] ??= i.message;
-  return out;
-}
 
 /**
  * Wraps a Server Action: signed-in user, Zod validation, domain errors to results.

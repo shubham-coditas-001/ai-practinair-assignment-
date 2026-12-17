@@ -177,3 +177,14 @@ Modules: MOD-07
 - Added the incident page, Home, deploy causes, blast radius, similar incidents and SSE with polling fallback.
 - Possible causes stop at the resolve time. Home refreshes every 15 s instead of streaming.
 - Verified: 8 service tests. Load test not run.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-04
+- Added alert and deploy webhooks, dedup, correlation, triage, tool adapters, uptime checks, reports and integrations.
+- Also added the Docker, CI and Playwright configuration.
+- If an incident is resolved while its alert still fires, repeats only raise the count and do not page again,
+  unless severity rises. This follows the spec but should be confirmed.
+- Triage rules are read-only (editing is P1). Adapters were tested with payloads written from documentation.
+- Verified: 35 tests, including 20 simultaneous identical alerts. Load test not run.

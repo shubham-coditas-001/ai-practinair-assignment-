@@ -1,9 +1,9 @@
 import { trace } from "@opentelemetry/api";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { zodFields } from "./action";
 import { DomainError } from "./errors";
 import { logger } from "./logger";
+import { zodFields } from "./zod-fields";
 
 /** Wraps a Route Handler body: maps errors to the standard shape and adds X-Request-Id. */
 export async function runApi(fn: () => Promise<Response>): Promise<Response> {

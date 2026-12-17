@@ -7,10 +7,12 @@ export const handlers: { [Q in QueueName]: (data: JobData<Q>) => Promise<void> }
   "page.sweep": async () => (await import("@/server/oncall/jobs")).sweep(),
   "update.reminder": async () => (await import("@/server/comms/jobs")).remind(),
   "postmortem.reminder": async () => (await import("@/server/postmortem/jobs")).remind(),
+  "uptime.check": async () => void (await (await import("@/server/alerts/uptime")).runUptimeChecks()),
 };
 
 export const crons: Partial<Record<QueueName, string>> = {
   "page.sweep": "* * * * *",
   "update.reminder": "* * * * *",
   "postmortem.reminder": "*/15 * * * *",
+  "uptime.check": "* * * * *",
 };
