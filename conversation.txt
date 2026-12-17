@@ -188,3 +188,10 @@ Modules: MOD-04
   unless severity rises. This follows the spec but should be confirmed.
 - Triage rules are read-only (editing is P1). Adapters were tested with payloads written from documentation.
 - Verified: 35 tests, including 20 simultaneous identical alerts. Load test not run.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-02
+- Added teams, services, dependencies and derived health. A service with an open incident cannot be archived.
+- Verified: service tests. Browser tests not written yet.
