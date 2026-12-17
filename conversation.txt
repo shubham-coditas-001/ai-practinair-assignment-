@@ -110,3 +110,21 @@ Modules: project-wide
 - Created the git repository on branch main. No remote was created and nothing was pushed.
 - Open: confirm Proposed decisions, choose a hosting platform, then start milestone M1 (no
   application code exists yet).
+
+-------------------------------------------------------------
+[USER]
+Use multiple agents and build everything. Commit and push after each module is finished. Only about 30
+minutes are available, so do all phases at once without waiting for confirmation. Commit from my
+account, with no co-author line and no mention of the assistant.
+
+[ASSISTANT]
+Date: 2026-12-17
+Modules: project-wide (shared base)
+- Added the shared base: Next.js 15, full Prisma schema and first migration, transaction context,
+  jobs, realtime hints, logging, tracing, permissions, session handling, audit and timeline writers,
+  worker, health endpoint, app shell, shared UI and the test harness.
+- Added typed contracts between modules so they can be built in parallel.
+- The Proposed decisions are used as written, since the user asked not to wait for confirmation.
+- Docker is not installed here, so scripts/local-db.mjs runs a private PostgreSQL on port 5433.
+- Scope for the time available: P0 requirements first, then P1 where time allows.
+- Verified: type-check, lint, and an integration test of transactional rollback.

@@ -79,3 +79,5 @@ Report results honestly: say what was not run, and include the output of anythin
 - Conventional Commits with the module as scope: `feat(mod-04): deduplicate open alerts`.
 - One logical change per commit. Merge by reviewed pull request once a remote exists.
 - Never commit `.env` files, credentials or customer data.
+
+Commits are authored under the contributor's own account, with no AI co-author line or mention of an AI tool.

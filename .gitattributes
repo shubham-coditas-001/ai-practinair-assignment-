@@ -2,3 +2,5 @@
 # Shell scripts must keep LF endings to run from Git Bash and in containers.
 .githooks/* text eol=lf
 *.sh text eol=lf
+# Entries are only ever appended, so parallel branches can keep both sides.
+conversation.txt merge=union

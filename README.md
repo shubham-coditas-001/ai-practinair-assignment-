@@ -2,7 +2,7 @@
 
 An incident management command centre: one source of truth from the first failure signal to the last postmortem follow-up.
 
-> **Status:** documentation and planning complete; application code not started. Next step: milestone M1 in the [delivery plan](docs/engineering/delivery-plan.md).
+> **Status:** MVP build in progress. Module status is in the table below.
 
 **Stack:** Next.js 15 (TypeScript) · PostgreSQL 16 · Prisma · Auth.js · Tailwind + shadcn/ui · pg-boss · OpenTelemetry · Docker Compose
 
