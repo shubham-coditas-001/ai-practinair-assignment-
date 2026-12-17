@@ -144,3 +144,13 @@ Date: 2026-12-17
 Modules: MOD-13
 - Added incident summary, update and postmortem drafts with redaction, rate limit and review gate.
 - Verified with mocked responses only: no API key here. Streaming and the evaluation set are not built.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-01
+- Added login, forced password change, user admin, profile, and a 5-failure/15-minute lockout per account and IP.
+- The lockout trusts the last x-forwarded-for entry, which assumes exactly one trusted proxy in front.
+- Someone with a role on an open incident cannot be made a Viewer until it is reassigned.
+- Changing a password does not end that user's other sessions (up to 12 h). OAuth (FR-1.5, P2) not built.
+- Verified: 15 service tests. Browser tests not written yet.

@@ -1,9 +1,11 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { auth } from "@/auth";
 import type { Actor } from "@/lib/ctx";
 import { prisma } from "@/lib/db";
 import { ForbiddenError, UnauthorizedError } from "@/lib/errors";
+import { PATH_HEADER, withCallback } from "./callback-url";
 import { can } from "./permissions";
 
 /** Re-reads the user on every request, so deactivation and role changes apply at once. */
@@ -24,11 +26,11 @@ export async function requireUser(): Promise<Actor> {
   return user;
 }
 
-/** For pages: redirects to login or to the password change. */
+/** For pages: redirects to login or to the password change, and remembers the page. */
 export async function requirePageUser(): Promise<Actor> {
   const user = await getSessionUser();
-  if (!user) redirect("/login");
-  if (user.mustChangePassword) redirect("/change-password");
+  if (!user) redirect(withCallback("/login", (await headers()).get(PATH_HEADER)));
+  if (user.mustChangePassword) redirect(withCallback("/change-password", (await headers()).get(PATH_HEADER)));
   return user;
 }
 

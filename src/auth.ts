@@ -9,7 +9,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     Credentials({
       credentials: { email: {}, password: {} },
       authorize: async (c, request) => {
-        const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+        // The last hop is the one our proxy added; earlier ones can be forged to dodge the lockout.
+        const ip = request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "unknown";
         return verifyCredentials(String(c.email ?? ""), String(c.password ?? ""), ip);
       },
     }),

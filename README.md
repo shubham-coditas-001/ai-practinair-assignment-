@@ -18,7 +18,7 @@ Module numbers match PRD numbers: `MOD-04` implements `FR-4`. Each folder holds 
 
 | Module | Covers | Milestone | Status |
 |---|---|---|---|
-| [MOD-01 Auth & users](docs/modules/01-auth-users/spec.md) | Sign-in, system roles, user admin | M1 | Not started |
+| [MOD-01 Auth & users](docs/modules/01-auth-users/spec.md) | Sign-in, system roles, user admin | M1 | Built |
 | [MOD-02 Service catalog](docs/modules/02-service-catalog/spec.md) | Teams, services, dependencies | M1 | Not started |
 | [MOD-03 On-call & escalation](docs/modules/03-oncall-escalation/spec.md) | Schedules, policies, paging chain | M3 | Not started |
 | [MOD-04 Alert ingestion](docs/modules/04-alert-ingestion/spec.md) | Webhooks, dedup, correlation, triage | M2 | Not started |
