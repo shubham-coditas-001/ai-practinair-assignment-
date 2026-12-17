@@ -1,7 +1,9 @@
 export async function register() {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { env } = await import("@/lib/env");
-  env();
-  const { startTelemetry } = await import("@/lib/telemetry");
-  await startTelemetry("incidenthub-web");
+  // This exact form lets Next.js leave the Node-only code out of the middleware bundle.
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { env } = await import("@/lib/env");
+    env();
+    const { startTelemetry } = await import("@/lib/telemetry");
+    await startTelemetry("incidenthub-web");
+  }
 }

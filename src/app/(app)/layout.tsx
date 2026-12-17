@@ -22,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <SidebarProvider>
       <AppSidebar isAdmin={can(user, "admin")} simulator={env().SIMULATOR_ENABLED} />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="bg-background sticky top-0 z-20 flex h-14 items-center gap-2 border-b px-4">
           <SidebarTrigger aria-label="Toggle navigation" />
           <div className="ml-auto flex items-center gap-2">

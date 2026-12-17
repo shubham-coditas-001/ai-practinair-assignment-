@@ -252,3 +252,21 @@ Date: 2026-12-17
 Modules: MOD-12
 - Added per-incident times and the dashboard with filters, trends and compliance.
 - Verified: tests. The dashboard query took 571 ms with 10k incidents (query only, not page load).
+
+-------------------------------------------------------------
+[USER]
+Push if all tests pass. Do not wait for GitHub checks: credentials and configuration there still need
+checking. Deployment will be handled in another session.
+
+[ASSISTANT]
+Date: 2026-12-17
+Modules: project-wide
+- Fixed the production build (Node-only startup code was bundled for middleware) and a page that was
+  30 px too wide.
+- Added browser tests: the full acceptance scenario (requirement.md 11.2), all main pages with an
+  accessibility check, and login redirects. They use their own database and port.
+- Verified locally: production build, type-check, lint, 203 unit and integration tests, acceptance test.
+- Not verified: Docker files (Docker is not installed here), GitHub Actions, real email, the live AI API,
+  load tests, mobile and dark mode.
+- Not built: OAuth, merging incidents, PDF export (P2); editing triage rules, real Slack and phone.
+- Open: the Proposed decisions in decisions.md, hosting, and deployment.

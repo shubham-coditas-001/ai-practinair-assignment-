@@ -2,7 +2,7 @@
 
 An incident management command centre: one source of truth from the first failure signal to the last postmortem follow-up.
 
-> **Status:** MVP build in progress. Module status is in the table below.
+> **Status:** all 15 modules are built for the MVP. Not deployed. Known gaps are listed in the latest entries of `conversation.txt`.
 
 **Stack:** Next.js 15 (TypeScript) · PostgreSQL 16 · Prisma · Auth.js · Tailwind + shadcn/ui · pg-boss · OpenTelemetry · Docker Compose
 
