@@ -169,3 +169,11 @@ Modules: MOD-08
 - Added tasks, decision log, follow-ups and My tasks.
 - Task title, due date and ticket link cannot be edited in the UI yet, only through the service.
 - Verified: 12 service tests.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-07
+- Added the incident page, Home, deploy causes, blast radius, similar incidents and SSE with polling fallback.
+- Possible causes stop at the resolve time. Home refreshes every 15 s instead of streaming.
+- Verified: 8 service tests. Load test not run.
