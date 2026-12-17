@@ -212,3 +212,10 @@ Modules: MOD-05
 - Slack has no events yet and there is no phone channel (P1). Real SMTP and Resend sends are untested.
 - Also corrected two imports broken by the MOD-04 commit.
 - Verified: integration tests.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-03
+- Added rotations, overrides, policies, paging chains, timeout escalation and the sweep for lost jobs.
+- Verified: race tests for ack against timeout, resolve against timeout, and duplicate or lost jobs.
