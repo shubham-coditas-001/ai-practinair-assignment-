@@ -23,7 +23,7 @@ Module numbers match PRD numbers: `MOD-04` implements `FR-4`. Each folder holds 
 | [MOD-03 On-call & escalation](docs/modules/03-oncall-escalation/spec.md) | Schedules, policies, paging chain | M3 | Built |
 | [MOD-04 Alert ingestion](docs/modules/04-alert-ingestion/spec.md) | Webhooks, dedup, correlation, triage | M2 | Built |
 | [MOD-05 Notifications](docs/modules/05-notifications/spec.md) | In-app, email, ack links, providers | M3 | Built |
-| [MOD-06 Incident management](docs/modules/06-incident-management/spec.md) | Declare, severity, status, roles | M3 | Not started |
+| [MOD-06 Incident management](docs/modules/06-incident-management/spec.md) | Declare, severity, status, roles | M3 | Built |
 | [MOD-07 Situation awareness](docs/modules/07-situation-awareness/spec.md) | War room, live updates, home | M3–M4 | Built |
 | [MOD-08 Tasks & decisions](docs/modules/08-tasks-decisions/spec.md) | Tasks, decision log, follow-ups | M4 | Built |
 | [MOD-09 Communication hub](docs/modules/09-communication-hub/spec.md) | Updates, reminders, status page | M4–M5 | Built |
