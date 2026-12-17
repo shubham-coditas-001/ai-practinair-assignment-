@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# tests
+coverage/
+playwright-report/
+test-results/
+
+# logs, editors, OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

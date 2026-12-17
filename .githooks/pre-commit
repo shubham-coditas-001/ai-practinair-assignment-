@@ -1,0 +1,14 @@
+#!/bin/sh
+# Enforces AGENTS.md section 2: every commit must record its change in conversation.txt.
+
+# Merges combine commits that already carry their own entries.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+# Only added or modified counts: deleting the log must not pass.
+if [ -z "$(git diff --cached --name-only --diff-filter=AM -- conversation.txt)" ]; then
+  echo "Commit blocked: conversation.txt has no staged entry for this change." >&2
+  echo "Append one (format: AGENTS.md section 2), then: git add conversation.txt" >&2
+  exit 1
+fi

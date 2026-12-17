@@ -1,0 +1,112 @@
+CONVERSATION LOG — Incident Management Product (Assessment 2)
+=============================================================
+Date: 2026-12-17
+
+[USER]
+Hi we are going to solve a problem and provide a detailed solution to it, and in the folder one
+important thing is to add the conversation txt file about our whole discussion throughout.
+
+[ASSISTANT]
+Checked the project folder (empty). Asked for the problem statement and confirmed I will keep this
+conversation.txt updated throughout, with solution files in the same folder.
+
+-------------------------------------------------------------
+[USER]
+Create a product to solve this problem statement:
+"When a production system goes down, engineering teams need to coordinate people, understand what's
+broken, communicate updates, track actions, and document what happened."
+So first let's analyze it, discover its solution.
+
+[ASSISTANT]
+Analyzed the problem and created 01_problem_analysis.md containing:
+- Breakdown into 5 core needs: coordinate people, understand what's broken, communicate updates,
+  track actions, document what happened — with current pains and consequences.
+- Root cause: incident lifecycle scattered across disconnected tools, all manual under stress.
+- Personas: On-call Engineer, Incident Commander, Comms Lead, Stakeholders, Eng Manager/SRE Lead.
+- Lifecycle: Detect -> Declare -> Mobilize -> Diagnose -> Mitigate -> Resolve -> Postmortem -> Follow-up.
+- Proposed product "IncidentHub" with 5 modules:
+  1. Declare & Mobilize (severity, on-call paging, roles, war room)
+  2. Situation Awareness (dashboard, affected services, recent deploys, AI summary/similar incidents)
+  3. Communication Hub (templates, AI-drafted updates, reminders, stakeholder subscriptions)
+  4. Action Tracker (tasks with owners, decision log, follow-up sync)
+  5. Timeline & Postmortem (auto timeline, AI postmortem draft, metrics MTTA/MTTR)
+- Success metrics, MVP scope, and open questions (build form, tech stack, AI features, integrations).
+
+-------------------------------------------------------------
+[USER]
+Have we checked how the broken system will be known to us, the start part, and what will our
+success for this app be?
+
+[ASSISTANT]
+Acknowledged the gap: the first analysis started at "Declare", but an incident begins at detection.
+Created 02_detection_and_success_criteria.md covering:
+A. Detection / Intake (the start):
+   - 7 detection sources: monitoring alerts, uptime checks, log alerts, deploy events,
+     customer/support tickets, humans (web/Slack), third-party status pages.
+   - Intake pipeline: Ingest (normalize) -> Deduplicate -> Correlate -> Triage (severity rules)
+     -> Notify/Escalate on-call -> Declare.
+   - Design rules: avoid alert fatigue, service catalog as backbone, escalation guarantees a
+     response, humans can always declare, timeline starts at first signal.
+   - Updated lifecycle: Signal -> Ingest -> Triage -> Page/Ack -> Declare -> ... -> Follow-up.
+B. Success criteria:
+   - North star: MTTR for SEV1/SEV2.
+   - Stage metrics: MTTD, alert noise ratio, % auto-detected, MTTA, time to assemble, MTTR,
+     update cadence, stakeholder interruptions, actions with owner, postmortem completion,
+     follow-up completion, repeat incident rate (with example targets).
+   - Adoption metrics: >=90% incidents in app, declare <30s, NPS, postmortem time <30 min.
+   - MVP demo success: 7-step end-to-end flow from simulated alert to postmortem and metrics.
+
+-------------------------------------------------------------
+[USER]
+Let's create a requirement.md file for this requirement to build, with detailed requirements and
+its success, and the tech stack will be Next.js + PostgreSQL.
+
+[ASSISTANT]
+Created requirement.md (PRD for IncidentHub MVP) containing:
+1. Problem statement and goal (single source of truth for full lifecycle, signal -> follow-up).
+2. Personas & roles (system roles Admin/Responder/Viewer; incident roles IC/Comms/Scribe).
+3. Scope in/out for MVP.
+4. Functional requirements FR-1..FR-15 with IDs and P0/P1/P2 priority: auth, teams & service
+   catalog, on-call & escalation, alert ingestion (webhook, dedup, correlation, triage rules),
+   notifications, incident management, situation dashboard, tasks & decisions, communication hub
+   & status page, timeline, postmortem, metrics, AI assist (feature-flagged), simulator, audit.
+5. Non-functional requirements (performance, reliability, security, real-time, accessibility...).
+6. Tech stack: Next.js 15 (App Router, TS) + PostgreSQL 16, Prisma, Auth.js, Tailwind + shadcn/ui,
+   Zod, pg-boss worker, SSE + LISTEN/NOTIFY, Nodemailer/Mailpit, Claude API (optional),
+   Vitest + Playwright, Docker Compose. Architecture diagram included.
+7. Data model (core tables), external API endpoints, example alert payload, main screens.
+8. Success criteria: KPI targets (north star MTTR -30%, MTTD <5m, MTTA <5m, etc.),
+   11-step MVP acceptance scenario (Given/When/Then), quality gates.
+9. Milestones M1-M6, assumptions and risks.
+
+-------------------------------------------------------------
+[USER]
+Go to requirement.md, divide the whole requirement into modules. Each module should have its own spec
+file, test cases and a design guide that inherits from a parent guide; use the shadcn library for UI.
+Also create the files an FDE needs to develop a product end to end (development, testing, tracing,
+deployment), so any agent can use them. Add a rule that any change by anyone must be added to the
+conversation. Add all the docs and create the git repo in this same folder.
+
+[ASSISTANT]
+Date: 2026-12-17
+Modules: project-wide
+- Split the PRD into 15 modules in docs/modules/, numbered to match it (MOD-04 = FR-4). Each has
+  spec.md, test-cases.md and design.md. All 80 requirements have a spec entry and at least one test
+  case (219 cases, 179 of them P0).
+- Added docs/design/DESIGN_GUIDE.md, the parent guide: shadcn/ui, semantic tokens, shared patterns.
+  The severity and status colours were calculated to pass WCAG AA contrast.
+- Added docs/engineering/: delivery-plan, architecture, decisions, development, testing, deployment,
+  observability (tracing), security, runbook, customer-rollout.
+- Added AGENTS.md (rules for every human and AI contributor), CLAUDE.md (imports it), README.md (index).
+- Conversation rule: AGENTS.md section 2, enforced by .githooks/pre-commit, which rejects commits
+  that do not include conversation.txt. Each clone enables it once:
+  git config core.hooksPath .githooks
+- Found gaps and contradictions in the PRD and settled them in decisions.md. Most are "Proposed" and
+  need the product owner's confirmation. Main ones: dependencies and deploy events raised to P0
+  because the acceptance scenario needs them (D-01); who is IC on an auto-declared SEV1 (D-02);
+  metric start points (D-03, D-04); containers instead of Vercel, because escalation needs an
+  always-running worker (D-21).
+- OpenTelemetry tracing added to the stack, as requested (D-23). requirement.md was not edited.
+- Created the git repository on branch main. No remote was created and nothing was pushed.
+- Open: confirm Proposed decisions, choose a hosting platform, then start milestone M1 (no
+  application code exists yet).
