@@ -195,3 +195,11 @@ Date: 2026-12-17
 Modules: MOD-02
 - Added teams, services, dependencies and derived health. A service with an open incident cannot be archived.
 - Verified: service tests. Browser tests not written yet.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-14
+- Added the repeatable demo seed and a simulator that calls the real webhooks.
+- Use the same AUTH_SECRET for the seed and the web app, because it derives the simulator key.
+- Verified: tests covering cascade, repeat, recovery and refused roles.

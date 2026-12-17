@@ -31,7 +31,7 @@ Module numbers match PRD numbers: `MOD-04` implements `FR-4`. Each folder holds 
 | [MOD-11 Postmortem](docs/modules/11-postmortem/spec.md) | Auto-draft, review, publish | M5 | Not started |
 | [MOD-12 Metrics](docs/modules/12-metrics/spec.md) | MTTD, MTTA, MTTR, trends | M5 | Not started |
 | [MOD-13 AI assist](docs/modules/13-ai-assist/spec.md) | Summaries and drafts, feature-flagged | M6 | Built, not tested with the live API |
-| [MOD-14 Simulator & seed](docs/modules/14-simulator-seed/spec.md) | Demo data, sample alerts | M1–M2 | Not started |
+| [MOD-14 Simulator & seed](docs/modules/14-simulator-seed/spec.md) | Demo data, sample alerts | M1–M2 | Built |
 | [MOD-15 Audit](docs/modules/15-audit/spec.md) | Admin action log | M1 | Built |
 
 ## Design
