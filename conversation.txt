@@ -270,3 +270,14 @@ Modules: project-wide
   load tests, mobile and dark mode.
 - Not built: OAuth, merging incidents, PDF export (P2); editing triage rules, real Slack and phone.
 - Open: the Proposed decisions in decisions.md, hosting, and deployment.
+
+-------------------------------------------------------------
+[USER]
+Remove the co-author line from the first commit, rewriting history and force-pushing main.
+
+[ASSISTANT]
+Date: 2026-12-17
+Modules: project-wide
+- Rewrote the history of main to drop that line. File contents, authors and dates are unchanged, but
+  every commit hash changed, so existing clones must be cloned again.
+- GitHub Actions passed on the last commit before the rewrite.
