@@ -128,3 +128,12 @@ Modules: project-wide (shared base)
 - Docker is not installed here, so scripts/local-db.mjs runs a private PostgreSQL on port 5433.
 - Scope for the time available: P0 requirements first, then P1 where time allows.
 - Verified: type-check, lint, and an integration test of transactional rollback.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-09
+- Added status updates with audiences and templates, cadence reminders, subscriptions and /status.
+- With no Comms Lead and no IC, overdue reminders go to Admins (not covered by the spec).
+- The composer offers forward status changes only; resolving and moving back stay in the header.
+- Verified: integration tests. Not yet: browser tests, unsafe-link test TC-9.N-1.
