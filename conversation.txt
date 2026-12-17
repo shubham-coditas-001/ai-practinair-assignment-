@@ -219,3 +219,11 @@ Date: 2026-12-17
 Modules: MOD-03
 - Added rotations, overrides, policies, paging chains, timeout escalation and the sweep for lost jobs.
 - Verified: race tests for ack against timeout, resolve against timeout, and duplicate or lost jobs.
+
+-------------------------------------------------------------
+[ASSISTANT]
+Date: 2026-12-17
+Modules: MOD-10
+- Added the timeline, notes, highlights, revisions, filters and Markdown export.
+- Gap: the 'by' name of an entry follows a later rename of the user (TC-10.1-5 only partly met).
+- Verified: integration tests.

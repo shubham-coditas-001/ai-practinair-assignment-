@@ -27,7 +27,7 @@ Module numbers match PRD numbers: `MOD-04` implements `FR-4`. Each folder holds 
 | [MOD-07 Situation awareness](docs/modules/07-situation-awareness/spec.md) | War room, live updates, home | M3–M4 | Built |
 | [MOD-08 Tasks & decisions](docs/modules/08-tasks-decisions/spec.md) | Tasks, decision log, follow-ups | M4 | Built |
 | [MOD-09 Communication hub](docs/modules/09-communication-hub/spec.md) | Updates, reminders, status page | M4–M5 | Built |
-| [MOD-10 Timeline](docs/modules/10-timeline/spec.md) | Automatic append-only history | M2–M4 | Not started |
+| [MOD-10 Timeline](docs/modules/10-timeline/spec.md) | Automatic append-only history | M2–M4 | Built |
 | [MOD-11 Postmortem](docs/modules/11-postmortem/spec.md) | Auto-draft, review, publish | M5 | Not started |
 | [MOD-12 Metrics](docs/modules/12-metrics/spec.md) | MTTD, MTTA, MTTR, trends | M5 | Not started |
 | [MOD-13 AI assist](docs/modules/13-ai-assist/spec.md) | Summaries and drafts, feature-flagged | M6 | Built, not tested with the live API |
